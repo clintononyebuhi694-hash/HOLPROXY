@@ -1,0 +1,85 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>HOLPROXY</title>
+  <script src="https://telegram.org/js/telegram-web-app.js"></script>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 25px 18px;
+      background: #071321;
+      color: white;
+      font-family: Arial, sans-serif;
+      text-align: center;
+    }
+    .logo {
+      font-size: 35px;
+      font-weight: bold;
+      color: #22d3ee;
+      margin-top: 35px;
+    }
+    .subtitle { color: #9aabba; }
+    .panel {
+      background: #102438;
+      border-radius: 18px;
+      padding: 25px;
+      margin-top: 30px;
+    }
+    .status {
+      color: #fbbf24;
+      font-weight: bold;
+      margin: 15px;
+    }
+    button {
+      width: 100%;
+      padding: 16px;
+      border: 0;
+      border-radius: 12px;
+      background: #06b6d4;
+      color: #071321;
+      font-size: 17px;
+      font-weight: bold;
+      margin-top: 15px;
+    }
+    .info { color: #a8b8c8; font-size: 13px; }
+  </style>
+</head>
+<body>
+  <div class="logo">HOLPROXY</div>
+  <p class="subtitle">Your connection, your control.</p>
+
+  <div class="panel">
+    <h2>Proxy Dashboard</h2>
+    <div class="status" id="status">● SERVER NOT CONFIGURED</div>
+    <p id="message">Your proxy server is not connected yet.</p>
+    <button onclick="connectProxy()">CONNECT PROXY</button>
+    <p class="info">Server setup required before connecting.</p>
+  </div>
+
+  <div class="panel">
+    <h3>Connection information</h3>
+    <p>Server: Not configured</p>
+    <p>Protocol: Pending setup</p>
+    <p>Connection: Offline</p>
+  </div>
+
+  <p class="info">HOLPROXY © 2026</p>
+
+  <script>
+    const tg = window.Telegram?.WebApp;
+    if (tg) {
+      tg.ready();
+      tg.expand();
+    }
+
+    function connectProxy() {
+      document.getElementById("message").textContent =
+        "Please configure your proxy server before connecting.";
+    }
+  </script>
+</body>
+</html>
